@@ -6,9 +6,9 @@
 [![React](https://img.shields.io/badge/React-18.x-61dafb?logo=react)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-5.x-646cff?logo=vite)](https://vitejs.dev)
 
-> **Get three independent AI perspectives on your startup idea before you build the wrong thing.**
+> **Which part of your startup idea should you test first?**
 
-FirstMove harnesses multi-agent debate to surface critical assumptions and unknowns in your business idea. Instead of a single opinion, three specialized AI agents evaluate your concept in parallel, exposing blind spots and highlighting what you should validate first.
+I built FirstMove to look at an idea from three angles. One agent looks for a market, another checks what could go wrong, and a third questions whether people need the product at all.
 
 🌐 **Live Demo:** [firstmove-five.vercel.app](https://firstmove-five.vercel.app)
 
@@ -16,17 +16,17 @@ FirstMove harnesses multi-agent debate to surface critical assumptions and unkno
 
 ## 🚀 Key Features
 
-*   **⚡ Parallel Multi-Agent Debate**: Three AI agents debate your business idea simultaneously in a Socratic forum.
-*   **📊 DVF (Desirability, Viability, Feasibility) Analysis**: Quantitative scoring on each core dimension to assess structural health.
-*   **🤝 Ethical, Human-in-the-Loop AI**: AI agents expose uncertainty and outline trade-offs without making the final "go/no-go" decision.
-*   **🗺️ De-risked Action Roadmap**: Translates debate outcomes into a sequenced testing roadmap arranged by risk weight.
-*   **🔮 Scenario Modeling**: Generates best-case, average-case, and worst-case scenarios based on current assumptions.
+*   **⚡ Debate**: The three agents review the same idea in parallel.
+*   **📊 DVF scores**: See how the idea scores on desirability, viability and feasibility.
+*   **🤝 Trade-offs**: Read where the agents disagree and decide for yourself.
+*   **🗺️ Next steps**: Start with a test for the riskiest assumption.
+*   **🔮 Scenarios**: Compare best, average and worst cases under the same assumptions.
 
 ---
 
 ## 🛠️ How It Works
 
-FirstMove coordinates a Socratic debate using three specialized LLM agents, then synthesizes their evaluations into an interactive workspace:
+Here’s how the three responses come together in the workspace.
 
 ```mermaid
 graph TD
@@ -46,9 +46,9 @@ graph TD
 ```
 
 ### The Debating Agents:
-1.  **The Strategist** 🔍: Focuses on size of opportunity, product-market fit, and positive market forces.
-2.  **The Risk Analyst** ⚠️: Surfacess regulatory, execution, technical, and capital risks.
-3.  **The Devil's Advocate** 🔥: Directly challenges your core premise, highlighting structural industry barriers and substitute products.
+1.  **The Strategist** 🔍: Who would buy this, and how big is that market?
+2.  **The Risk Analyst** ⚠️: What could get in the way of building, funding or legally operating it?
+3.  **The Devil's Advocate** 🔥: What do people use today, and why would they switch?
 
 ---
 
@@ -105,7 +105,7 @@ Follow these steps to run the client application locally.
 
 ## 🚀 Deployment
 
-The project is configured for deployment to **Vercel** with zero-configuration:
+I’ve included the settings for deploying to **Vercel**.
 
 ```bash
 # Install Vercel CLI globally
