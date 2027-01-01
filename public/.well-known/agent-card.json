@@ -1,0 +1,38 @@
+{
+  "name": "FirstMove Agent Network",
+  "description": "Open agentic startup idea validation website running a 4-agent Neuro SAN network (Lead Strategist, Risk Analyst, Devil's Advocate, and Synthesizer) in the visitor's browser.",
+  "url": "https://firstmove-agentic.vercel.app/",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "startup-idea-debate",
+      "name": "Multi-Agent Startup Debate & DVF Synthesis",
+      "description": "Runs Lead Strategist, Risk Analyst, and Devil's Advocate in parallel/sequence, identifies conflicting assumptions, separates evidence from guesses, highlights the riskiest hypothesis, and proposes a practical validation experiment.",
+      "tags": ["startup", "validation", "dvf", "debate", "risk"]
+    },
+    {
+      "id": "socratic-clarification",
+      "name": "Socratic Idea Clarification",
+      "description": "Generates 3 targeted clarifying questions to surface critical unknowns before planning.",
+      "tags": ["ideation", "socratic", "questions"]
+    },
+    {
+      "id": "validation-framework-rubric",
+      "name": "Public DVF Framework Rubric",
+      "description": "Provides the public Desirability, Viability, Feasibility rubric, evidence standards, and experiment templates via the cross-origin action bridge.",
+      "tags": ["dvf", "rubric", "methodology"]
+    }
+  ],
+  "openAgenticWeb": {
+    "spec": "MVP Profile 0.3",
+    "manifest": "https://firstmove-agentic.vercel.app/agent-manifest.json",
+    "network": "https://firstmove-agentic.vercel.app/firstmove"
+  }
+}

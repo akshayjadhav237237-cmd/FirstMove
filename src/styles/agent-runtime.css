@@ -1,0 +1,432 @@
+/* FirstMove Open Agentic Web browser runtime theme (dark obsidian + indigo). */
+
+.fm-agent-section {
+  width: 100%;
+  background: #060910;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 56px 24px 80px;
+}
+
+.fm-agent-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(860px, 100vw);
+  z-index: 10500;
+  background: #080C14;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
+  overflow-y: auto;
+  padding: 28px 24px 40px;
+  transform: translateX(100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.fm-agent-drawer.is-open {
+  transform: translateX(0);
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.fm-agent-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.fm-agent-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.fm-agent-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #818CF8;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.fm-agent-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  color: #F1F5F9;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.fm-agent-subtitle {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #94A3B8;
+  max-width: 720px;
+  margin: 0;
+}
+
+.fm-agent-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fm-runtime-pill {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
+
+.fm-runtime-pill.is-live {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34D399;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.fm-runtime-pill.is-warn {
+  background: rgba(245, 158, 11, 0.12);
+  color: #FBBF24;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.fm-runtime-pill.is-err {
+  background: rgba(244, 63, 94, 0.12);
+  color: #FB7185;
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+.fm-drawer-close {
+  background: rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fm-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.fm-assistant-status {
+  font-family: 'Space Mono', monospace;
+  font-size: 11.5px;
+  color: #CBD5E1;
+  background: rgba(13, 18, 32, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+}
+
+.fm-manifest-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.fm-manifest-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #93C5FD;
+  text-decoration: none;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.fm-manifest-links a:hover {
+  background: rgba(99, 102, 241, 0.22);
+  color: #FFFFFF;
+}
+
+/* Official runtime CSS custom properties tuned to FirstMove's dark theme */
+#agent-app {
+  --ns-font: 'Inter', system-ui, sans-serif;
+  --ns-bg: #0D1220;
+  --ns-fg: #F1F5F9;
+  --ns-primary: #4F46E5;
+  --ns-accent: #6366F1;
+  --ns-border: rgba(255, 255, 255, 0.12);
+  --ns-panelbg: #0B101C;
+  --ns-msgbg: #151C2E;
+  --ns-muted: #94A3B8;
+  color: #F1F5F9;
+  user-select: text;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+#agent-app.ns-composed-app [data-ns-slot="chat"] {
+  height: 560px;
+}
+
+#agent-app .ns-chat {
+  background: var(--ns-bg);
+  border: 1px solid var(--ns-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+#agent-app .ns-header {
+  flex-wrap: wrap;
+}
+
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] {
+  width: auto;
+}
+
+#agent-app input[type="text"],
+#agent-app input[type="password"],
+#agent-app input[type="url"],
+#agent-app textarea,
+#agent-app select {
+  color: #F1F5F9;
+  background-color: #111827;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+#agent-app .ns-settings-body label {
+  margin: 4px 0;
+  font-weight: 400;
+  color: #CBD5E1;
+}
+
+#agent-app .ns-w-label {
+  font-family: inherit;
+}
+
+#agent-app .ns-widget label {
+  margin: 0;
+}
+
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle {
+  font-weight: 400;
+}
+
+#agent-app .ns-w-toggle {
+  font-size: 13px;
+}
+
+#agent-app button {
+  margin: 0;
+}
+
+#agent-app .ns-w-choice {
+  color: #0F172A;
+}
+
+/* Dark-mode overrides for runtime elements that default to background:#fff */
+#agent-app .ns-anode {
+  background: #111827;
+  color: #F1F5F9;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+#agent-app .ns-anode:hover {
+  background: #182235;
+  border-color: rgba(99, 102, 241, 0.45);
+}
+
+#agent-app .ns-anode .ns-aname,
+#agent-app .ns-anode strong,
+#agent-app .ns-anode b {
+  color: #F8FAFC;
+}
+
+#agent-app .ns-anode .ns-arole,
+#agent-app .ns-anode small {
+  color: #94A3B8;
+}
+
+#agent-app .ns-modal-card,
+#agent-app .ns-widget,
+#agent-app .ns-tbox,
+#agent-app .ns-row pre {
+  background: #111827;
+  color: #F1F5F9;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+#agent-app .ns-input,
+#agent-app #ns-input,
+#agent-app #ns-key {
+  background: #111827;
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+#agent-app #ns-input::placeholder,
+#agent-app #ns-key::placeholder {
+  color: #94A3B8;
+}
+
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover {
+  background: transparent;
+}
+
+#agent-app .ns-w-choice:disabled:hover {
+  background: #fafbfc;
+}
+
+#agent-app .ns-consent {
+  background: #1E1B0E;
+  color: #FEF3C7;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status {
+  display: none;
+}
+
+#agent-app .ns-msg {
+  overflow-wrap: break-word;
+}
+
+#agent-app .ns-consent-actions {
+  flex-wrap: wrap;
+}
+
+#agent-app .ns-consent-actions button {
+  white-space: nowrap;
+}
+
+/* Confirmation dialog (rendered on <body> outside #agent-app) */
+body > dialog {
+  background: #0D1220;
+  color: #F1F5F9;
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+}
+
+body > dialog::backdrop {
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+body > dialog h2 {
+  margin: 0 0 10px;
+  font: 700 1.25rem 'Space Grotesk', system-ui, sans-serif;
+  color: #F8FAFC;
+}
+
+body > dialog p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #CBD5E1;
+}
+
+body > dialog button {
+  margin-right: 8px;
+}
+
+.assistant-review dl {
+  display: grid;
+  grid-template-columns: fit-content(38%) 1fr;
+  gap: 8px 16px;
+  margin: 14px 0;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+
+.assistant-review dt {
+  font-weight: 600;
+  color: #94A3B8;
+}
+
+.assistant-review dd {
+  margin: 0;
+  color: #F1F5F9;
+  overflow-wrap: anywhere;
+}
+
+.assistant-review details {
+  margin: 12px 0;
+  font-size: 12px;
+  color: #94A3B8;
+}
+
+.assistant-review pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #080C14;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px;
+  color: #CBD5E1;
+}
+
+.assistant-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.assistant-review .assistant-confirm {
+  background: #4F46E5;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assistant-review .assistant-confirm:hover {
+  background: #4338CA;
+}
+
+.assistant-review .assistant-decline {
+  background: transparent;
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .assistant-panels {
+    grid-template-columns: 1fr;
+  }
+  .assistant-review dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .assistant-review dd {
+    margin-bottom: 8px;
+  }
+}

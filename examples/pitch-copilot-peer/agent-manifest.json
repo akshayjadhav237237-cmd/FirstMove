@@ -1,0 +1,69 @@
+{
+  "brand": "PitchCopilot Peer Demo",
+  "networks": [
+    {
+      "name": "pitch_copilot",
+      "front_man": "pitch_coach",
+      "hocon": "./pitch_copilot.network.json",
+      "description": "Prepares a founder pitch outline and delegates startup-idea stress-testing to FirstMove's published 4-agent network across origins after visitor consent.",
+      "tags": [
+        "agentified-website",
+        "peer-interoperability-demo",
+        "pitch-coaching"
+      ],
+      "sample_queries": [
+        "Stress-test my startup idea using FirstMove before I write my pitch deck: a tool helping college students track internship applications.",
+        "Help me structure a 5-slide seed pitch outline."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://firstmove-agentic.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the FirstMove peer network listed in allowed_peers after explicit visitor consent. Never forwards visitor API keys or private sly_data."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pitch_copilot",
+    "front_man": "pitch_coach",
+    "available": false,
+    "reason": "Static cross-origin interoperability demo site."
+  },
+  "theme": {
+    "primary": "#0F766E"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pitch_copilot",
+        "front_man": "pitch_coach",
+        "aliases": [
+          "pitch_copilot",
+          "pitch_coach"
+        ],
+        "url": "pitch_copilot"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

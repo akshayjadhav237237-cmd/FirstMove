@@ -3,6 +3,7 @@ import React from "react";
 const HOME_LINKS = [
   { label: "How It Works", href: "#how-it-works" },
   { label: "Agents", href: "#agents" },
+  { label: "Agent Network", href: "#assistant" },
   { label: "About", href: "#about" },
   { label: "Try It", href: "#try-it" },
   { label: "GitHub", href: "https://github.com/akshayjadhav237237-cmd/FirstMove" },

@@ -1,15 +1,11 @@
-import { getMockClarify, getMockAnalyze } from './mockData.js';
+// Legacy helper retained without silent mock fallbacks.
+// The primary FirstMove workflow now executes inside the visitor's browser using
+// the Open Agentic Web Neuro SAN runtime (see AgentRuntimeContext.jsx).
 
-export async function resilientFetch(url, options, ideaText) {
-  try {
-    const res = await fetch(url, options);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res;
-  } catch (err) {
-    console.warn("API failed — demo fallback:", err.message);
-    const mockData = url.includes('clarify')
-      ? getMockClarify(ideaText)
-      : getMockAnalyze(ideaText);
-    return { ok: true, json: async () => mockData };
+export async function resilientFetch(url, options) {
+  const res = await fetch(url, options);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}: Request to ${url} failed.`);
   }
+  return res;
 }

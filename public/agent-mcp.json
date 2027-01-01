@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "firstmove",
+  "front_man": "firstmove_strategist",
+  "available": false,
+  "reason": "This is a static open agentic bundle executed in the visitor's browser; a public MCP facade requires an application host."
+}

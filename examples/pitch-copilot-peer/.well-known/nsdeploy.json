@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pitch_copilot",
+      "front_man": "pitch_coach",
+      "aliases": [
+        "pitch_copilot",
+        "pitch_coach"
+      ],
+      "url": "pitch_copilot"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

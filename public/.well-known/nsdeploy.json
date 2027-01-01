@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "firstmove",
+      "front_man": "firstmove_strategist",
+      "aliases": [
+        "firstmove",
+        "firstmove_strategist"
+      ],
+      "url": "firstmove"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

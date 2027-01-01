@@ -1,0 +1,106 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #071112;
+  color: #ECFEFF;
+}
+.pc-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+.pc-eyebrow {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #2DD4BF;
+  margin-bottom: 8px;
+}
+.pc-header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 38px);
+}
+.pc-header p {
+  margin: 0 0 14px;
+  color: #A5F3FC;
+  max-width: 760px;
+  line-height: 1.6;
+  font-size: 14.5px;
+}
+.pc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.pc-links a {
+  color: #99F6E4;
+  font-family: monospace;
+  font-size: 11px;
+  text-decoration: none;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  background: rgba(15, 118, 110, 0.2);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.pc-status {
+  font-family: monospace;
+  font-size: 12px;
+  color: #CCFBF1;
+  background: rgba(13, 30, 32, 0.9);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #0B191B;
+  --ns-fg: #ECFEFF;
+  --ns-primary: #0F766E;
+  --ns-accent: #14B8A6;
+  --ns-border: rgba(255, 255, 255, 0.12);
+  --ns-panelbg: #091517;
+  --ns-msgbg: #11262A;
+  --ns-muted: #99F6E4;
+}
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  margin-top: 14px;
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+#agent-app .ns-chat { background: var(--ns-bg); border: 1px solid var(--ns-border); border-radius: 16px; }
+#agent-app .ns-consent { background: #1F1A0C; color: #FEF3C7; border: 1px solid rgba(251, 191, 36, 0.45); }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+#agent-app .ns-w-choice { color: #0F172A; }
+#agent-app .ns-anode,
+#agent-app .ns-modal-card,
+#agent-app .ns-widget,
+#agent-app .ns-tbox,
+#agent-app .ns-row pre {
+  background: #11262A;
+  color: #ECFEFF;
+  border-color: rgba(45, 212, 191, 0.25);
+}
+#agent-app .ns-anode .ns-arole,
+#agent-app .ns-anode small {
+  color: #99F6E4;
+}
+#agent-app #ns-input,
+#agent-app #ns-key {
+  background: #0B191B;
+  color: #ECFEFF;
+  border-color: rgba(45, 212, 191, 0.3);
+}
+#agent-app #ns-input::placeholder,
+#agent-app #ns-key::placeholder {
+  color: #5EEAD4;
+  opacity: 0.7;
+}
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+}

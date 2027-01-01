@@ -748,8 +748,7 @@ export default function LandingPage({ onStart }) {
 
   return (
     <div
-      id="landing-page-root"
-      className="scrollable-screen w-full h-full bg-black overflow-y-auto"
+      className="w-full bg-black"
       style={{ background: "#000000" }}
     >
       <main style={{ background: "#000000", overflowX: "hidden" }}>

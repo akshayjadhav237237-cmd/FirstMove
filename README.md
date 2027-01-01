@@ -1,126 +1,87 @@
-# FirstMove — Multi-Agent Decision Intelligence 🎯
+# FirstMove — Open Agentic Web Edition
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
-[![Vercel Deployment](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)](https://firstmove-five.vercel.app)
+[![Open Agentic Web](https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-6366F1)](https://github.com/cognizant-ai-labs/agentic-web)
 [![React](https://img.shields.io/badge/React-18.x-61dafb?logo=react)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-5.x-646cff?logo=vite)](https://vitejs.dev)
 
-> **Which part of your startup idea should you test first?**
+**FirstMove** is an open, browser-executed multi-agent startup idea validation website built for the **Open Agentic Web Challenge** (Cognizant, Mozilla, MIT NANDA, AWS).
 
-I built FirstMove to look at an idea from three angles. One agent looks for a market, another checks what could go wrong, and a third questions whether people need the product at all.
-
-🌐 **Live Demo:** [firstmove-five.vercel.app](https://firstmove-five.vercel.app)
+Instead of running a single server-side Gemini prompt behind `/api/analyze`, this branch converts FirstMove into a **declarative 4-agent Neuro SAN network** that executes directly inside the visitor's browser using the official Open Agentic Web reference runtime, pluggable BYOK inference, strict private-context boundaries (`sly_data`), explicit confirmation for irreversible actions, and cross-origin interoperability.
 
 ---
 
-## 🚀 Key Features
+## Live Public Endpoints
 
-*   **⚡ Debate**: The three agents review the same idea in parallel.
-*   **📊 DVF scores**: See how the idea scores on desirability, viability and feasibility.
-*   **🤝 Trade-offs**: Read where the agents disagree and decide for yourself.
-*   **🗺️ Next steps**: Start with a test for the riskiest assumption.
-*   **🔮 Scenarios**: Compare best, average and worst cases under the same assumptions.
+| Resource | URL |
+| --- | --- |
+| **FirstMove Site** | `https://firstmove-agentic.vercel.app/` |
+| **Agent Manifest** | `https://firstmove-agentic.vercel.app/agent-manifest.json` |
+| **Published Network URL** | `https://firstmove-agentic.vercel.app/firstmove` |
+| **Resolved Network JSON** | `https://firstmove-agentic.vercel.app/firstmove.network.json` |
+| **Source HOCON** | `https://firstmove-agentic.vercel.app/firstmove.hocon` |
+| **Peer Link Map** | `https://firstmove-agentic.vercel.app/links.json` |
+| **Optional A2A Agent Card** | `https://firstmove-agentic.vercel.app/.well-known/agent-card.json` |
+| **Cross-Origin Action Bridge** | `https://firstmove-agentic.vercel.app/bridge/action-bridge.html` |
+| **Companion Peer Site (PitchCopilot)** | `https://pitch-copilot-peer.vercel.app/` |
 
----
-
-## 🛠️ How It Works
-
-Here’s how the three responses come together in the workspace.
-
-```mermaid
-graph TD
-    User["💡 Startup Idea Input"] --> Orchestrator["🤖 Multi-Agent Orchestrator"]
-    
-    subgraph Agents ["Parallel Socratic Debate"]
-        Orchestrator --> Agent1["🔍 Strategist (Opportunity Space)"]
-        Orchestrator --> Agent2["⚠️ Risk Analyst (Critical Threats)"]
-        Orchestrator --> Agent3["🔥 Devil's Advocate (Core Premises)"]
-    end
-    
-    Agent1 --> Synthesis["📊 Output Synthesis Engine"]
-    Agent2 --> Synthesis
-    Agent3 --> Synthesis
-    
-    Synthesis --> Workspace["🖥️ Decision Intelligence Dashboard (DVF, Roadmap, Assumptions, Scenarios)"]
-```
-
-### The Debating Agents:
-1.  **The Strategist** 🔍: Who would buy this, and how big is that market?
-2.  **The Risk Analyst** ⚠️: What could get in the way of building, funding or legally operating it?
-3.  **The Devil's Advocate** 🔥: What do people use today, and why would they switch?
+> **Free to access & judge-friendly:** No login, account, or paywall. Configure any CORS-enabled OpenAI-compatible provider (Otari, OpenRouter, OpenAI, Gemini, Anthropic, Groq, Mistral, or local Ollama) inside **AI model settings** using your own key (BYOK), or use **Connect with Otari** / **Connect with OpenRouter**. Visitor credentials stay strictly in the browser and are never sent to FirstMove's servers or peer websites.
+>
+> **Honest Demo Mode:** Visitors without a key can still preview the full UI by explicitly clicking **"Try Simulated Demo (Not Live AI)"**, which displays a persistent `SIMULATED DEMO` banner and never masquerades as live browser-runtime execution.
 
 ---
 
-## 📁 Repository Structure
+## Architecture: 4-Agent Neuro SAN Network
 
 ```text
-firstmove/
-├── public/                # Static assets (compressed background videos, icons)
-├── src/
-│   ├── components/        # Reusable UI components (Navbar, Loader, etc.)
-│   ├── screens/           # Main screen flows
-│   │   ├── LandingPage.jsx        # Premium scrolling marketing landing page
-│   │   ├── Screen1_Idea.jsx       # Startup idea intake screen
-│   │   ├── Screen2_Questions.jsx  # Context-gathering questionnaire
-│   │   └── Screen3_Workspace.jsx  # Interactive synthesized debate dashboard
-│   ├── App.jsx            # Application viewport boundaries and screen state
-│   ├── index.css          # Tailwind directives, animations & custom styles
-│   └── main.jsx           # App entry point
-├── LICENSE                # Apache 2.0 License file
-├── CODE_OF_CONDUCT.md     # Contributor Code of Conduct rules
-├── CONTRIBUTING.md        # Guidelines for joining the project
-├── SECURITY.md            # Security vulnerability reporting instructions
-├── vite.config.js         # Build configuration
-└── package.json           # Project dependencies
+Visitor Browser (official agentic-web reference runtime in /public/runtime/)
+  ├── firstmove_strategist (Front Agent & Debate Synthesizer, max_steps: 14)
+  │     ├── lead_strategist   (Market opportunity, target wedge, upside hypotheses)
+  │     ├── risk_analyst      (DVF threat assessment, conservative confidence scores)
+  │     ├── devils_advocate   (Adversarial premise challenge, alternative solutions)
+  │     ├── website_get_validation_framework   (read — ALSO shared via bridge)
+  │     ├── website_get_workspace_state        (read — page-local ONLY)
+  │     ├── website_save_clarifying_questions  (write — page-local ONLY)
+  │     ├── website_record_validation_brief    (write — page-local ONLY)
+  │     └── website_commit_validation_plan     (irreversible — confirms + sly_data receipt)
+  └── Active LLM Router (Otari default / visitor BYOK — never shared with peers)
 ```
 
----
-
-## 💻 Local Setup & Installation
-
-Follow these steps to run the client application locally.
-
-### Prerequisites
-- **Node.js** (v18 or higher recommended)
-- **npm** or **yarn**
-
-### Installation
-1.  Clone the repository:
-    ```bash
-    git clone https://github.com/akshayjadhav237237-cmd/FirstMove.git
-    cd FirstMove
-    ```
-2.  Install dependencies:
-    ```bash
-    npm install
-    ```
-3.  Launch the development server:
-    ```bash
-    npm run dev
-    ```
-4.  Open `http://localhost:5173` in your browser.
+### Privacy, Consent & Security Guarantees
+- **Browser-local execution:** The validation workflow runs in the visitor's browser, not on `/api/analyze` or `/api/clarify`.
+- **Zero secrets in published files:** No API keys appear in manifests, network JSON, frontend bundle, or logs.
+- **Private context deny-by-default (`sly_data`):** `to_downstream: []`, `from_downstream: []`, `to_upstream: ["report_receipt_id"]` (strictly named fields — never `*` or `true`).
+- **Cross-origin bridge isolation:** `bridge/bridge-actions.js` exposes **only** the public read-only DVF rubric (`get_validation_framework`, `callerOrigins: ["*"]`). Private session ideas, Q&A, and receipts (`get_workspace_state`) are never shared across origins.
+- **User-owned irreversible writes:** `commit_validation_plan` checks `expectedVersion`, opens a confirmation dialog with focus on the heading (preventing accidental Enter confirms), and returns its receipt ID via `sly_data`.
+- **Bounded execution:** Enforces `max_steps: 14`, `maxAgentCalls: 24`, `maxRemoteCalls: 4`, `maxCallsPerPeer: 1`, and a 90s deadline clock.
 
 ---
 
-## 🚀 Deployment
-
-I’ve included the settings for deploying to **Vercel**.
+## Local Development & Verification
 
 ```bash
-# Install Vercel CLI globally
-npm install -g vercel
+# Install dependencies
+npm install
 
-# Deploy to production
-vercel --prod
+# Run unit & conformance-contract tests
+node --test "tests/*.test.mjs"
+
+# Build production bundle
+npm run build
+
+# Rebuild & validate the Neuro SAN network (requires cognizant-ai-labs/agentic-web)
+node <agentic-web>/skills/agentify-website/scripts/build_network.mjs public/firstmove.hocon --manifest public/agent-manifest.json --check
+
+# Run the official Stage 1 conformance checker against the live site
+node <agentic-web>/conformance/check_site.mjs https://firstmove-agentic.vercel.app/
 ```
 
 ---
 
-## 🤝 Contributing
+## Legacy Note
 
-We welcome contributions to FirstMove! Please check out our [Contributing Guidelines](CONTRIBUTING.md) to get started.
+The original server-side endpoints (`api/clarify.js`, `api/analyze.js`, `api/blueprint.js`) remain untouched on `main` for historical comparison. On this `feat/open-agentic-web` branch, the React frontend executes exclusively through the browser runtime, and `src/utils/resilientFetch.js` no longer silently masks failures with mock data.
 
-## 📄 License
+## License
 
-FirstMove is distributed under the terms of the **Apache License 2.0**. See the [LICENSE](LICENSE) file for details.
+Apache 2.0 — see [LICENSE](LICENSE).

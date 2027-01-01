@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchCopilot — Cross-Origin Interoperability Demo for FirstMove</title>
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="pc-wrap">
+    <header class="pc-header">
+      <div class="pc-eyebrow">OPEN AGENTIC WEB · CROSS-ORIGIN PEER DEMO</div>
+      <h1>PitchCopilot × FirstMove</h1>
+      <p>
+        This standalone site has <strong>zero FirstMove backend code</strong>. It discovers FirstMove&apos;s published
+        <code>agent-manifest.json</code> and <code>firstmove.network.json</code> over HTTPS, shows a visitor consent card,
+        runs FirstMove&apos;s 4-agent validation network inside your browser using <em>your</em> chosen LLM router, and keeps
+        credentials and private <code>sly_data</code> strictly isolated from the peer site.
+      </p>
+      <div class="pc-links">
+        <a href="./agent-manifest.json" target="_blank" rel="noopener noreferrer">peer agent-manifest.json ↗</a>
+        <a href="./pitch_copilot.network.json" target="_blank" rel="noopener noreferrer">pitch_copilot.network.json ↗</a>
+        <a href="https://firstmove-agentic.vercel.app/" target="_blank" rel="noopener noreferrer">Open FirstMove ↗</a>
+      </div>
+    </header>
+
+    <p id="assistant-status" role="status" class="pc-status">Connecting PitchCopilot browser runtime…</p>
+
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </main>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

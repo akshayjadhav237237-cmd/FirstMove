@@ -1,0 +1,84 @@
+{
+  "brand": "FirstMove Agent Network",
+  "networks": [
+    {
+      "name": "firstmove",
+      "front_man": "firstmove_strategist",
+      "hocon": "./firstmove.network.json",
+      "description": "Stress-test a startup idea with a 4-agent browser-executed debate (Lead Strategist, Risk Analyst, Devil's Advocate, and Synthesizer).",
+      "tags": [
+        "agentified-website",
+        "startup-validation",
+        "multi-agent-debate",
+        "dvf-framework",
+        "decision-intelligence"
+      ],
+      "sample_queries": [
+        "Evaluate my startup idea: an app that gives affordable 3D tours of rental flats in Pune.",
+        "Generate 3 sharp Socratic clarifying questions for a tool that helps college students track internship applications.",
+        "What is the FirstMove DVF validation rubric and what evidence standard does it use?",
+        "Commit my completed validation brief to my session history.",
+        "Can you look up live Crunchbase funding data or guarantee this startup will succeed?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Exposes only the public read-only DVF rubric via bridge/bridge-actions.js to standards-compliant caller origins; visitor session data and credentials never leave the browser."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "firstmove",
+    "front_man": "firstmove_strategist",
+    "available": false,
+    "reason": "This is a static open agentic bundle executed in the visitor's browser; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6366F1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "firstmove",
+        "front_man": "firstmove_strategist",
+        "aliases": [
+          "firstmove",
+          "firstmove_strategist"
+        ],
+        "url": "firstmove"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_validation_framework",
+      "get_workspace_state",
+      "save_clarifying_questions",
+      "record_validation_brief",
+      "commit_validation_plan"
+    ]
+  }
+}

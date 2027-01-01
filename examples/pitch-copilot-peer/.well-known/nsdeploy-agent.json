@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "pitch_copilot",
+  "front_man": "pitch_coach",
+  "available": false,
+  "reason": "Static cross-origin interoperability demo site."
+}
