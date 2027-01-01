@@ -50,7 +50,7 @@ export default function AgentRuntimeDock({ inline }) {
                 ? "RUNTIME ERROR"
                 : needsKey
                 ? "KEY REQUIRED (BYOK)"
-                : `LIVE · ${activeModel || "READY"}`}
+                : `FREE LIVE · ${activeModel || "READY"}`}
             </span>
             {!inline && (
               <button

@@ -28,7 +28,9 @@ try {
     !booted.engine.publisherFundedLLM &&
     (!booted.engine.byokKey || booted.engine.byokKey === "demo");
 
-  status.textContent = needsKey
+  status.textContent = booted.engine.publisherFundedLLM
+    ? "PitchCopilot connected with free judge/visitor router (no API key needed; rate-limited). Ask it to stress-test your startup idea using FirstMove across origins."
+    : needsKey
     ? "PitchCopilot runtime loaded. Add your API key (or Connect with Otari / OpenRouter) below, then ask it to validate a startup idea via FirstMove."
     : "PitchCopilot connected. Ask it to stress-test your startup idea using FirstMove across origins.";
 } catch (err) {

@@ -19,7 +19,7 @@
     },
 
     "llm_config": {
-        "model_name": "alibaba/qwen3.8-flash"
+        "model_name": "gemini-3.1-flash-lite"
     },
 
     # Bounded execution: finite step limit per agent invocation.

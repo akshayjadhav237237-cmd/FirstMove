@@ -193,7 +193,7 @@ export function AgentRuntimeProvider({ children }) {
     const model =
       engine.modelOverride ||
       engine.top?.network?.config?.llm_config?.model_name ||
-      "alibaba/qwen3.8-flash";
+      "gemini-3.1-flash-lite";
     const router =
       engine.top?.llm?.baseUrl ||
       engine.routerOverride ||
@@ -392,10 +392,11 @@ export function AgentRuntimeProvider({ children }) {
           return decision;
         };
 
-        // Subscribe to real TraceBus events for the live execution UI.
+        // Subscribe to real TraceBus events for the live execution UI (skip noisy streaming deltas).
         trace.addEventListener("event", (event) => {
           const ev = event.detail;
           if (!ev) return;
+          if (ev.kind === "model_call" && ev.phase === "update") return;
           const summary = summarizeTraceEvent(ev);
           setLiveEvents((prev) => [...prev.slice(-79), summary]);
           dispatch({ type: "APPEND_TRACE", payload: summary });
@@ -414,7 +415,9 @@ export function AgentRuntimeProvider({ children }) {
 
         const statusEl = document.querySelector("#assistant-status");
         if (statusEl) {
-          statusEl.textContent = needsKeyCheck(engine)
+          statusEl.textContent = engine.publisherFundedLLM
+            ? "Browser runtime connected. Free default router active (no API key needed; rate-limited). Optional BYOK available in AI model settings."
+            : needsKeyCheck(engine)
             ? "Browser runtime loaded. Add your API key (or Connect with Otari / OpenRouter) below to run live multi-agent debates."
             : "Browser runtime connected. All agent execution runs locally in your browser.";
         }
@@ -519,10 +522,11 @@ export function AgentRuntimeProvider({ children }) {
           .map((q, idx) => `Q${idx + 1}: ${q.question_text}\nA${idx + 1}: ${q.answer}`)
           .join("\n\n");
 
-        const prompt = `Run a full FirstMove multi-agent validation debate in this browser runtime for the startup idea below.
-You MUST delegate to ALL THREE specialist agents: lead_strategist, risk_analyst, and devils_advocate.
-Synthesize their REAL outputs without fabricating any market statistics, growth rates, or citations.
-Return ONLY a raw JSON object matching this exact schema (no markdown fences):
+        const prompt = `Evaluate the startup idea below by following these mandatory steps:
+Step 1: Call ALL THREE specialist agent tools right now in parallel: lead_strategist, risk_analyst, and devils_advocate. Pass the startup idea and founder Q&A in each tool's request parameter. Do NOT answer directly without calling all three tools first.
+Step 2: After receiving all three real tool responses, synthesize their actual outputs into the JSON structure below without fabricating any market statistics, growth rates, or citations.
+
+Output ONLY this concise JSON object at the end (no extra prose; keep each string 1-2 sentences so it finishes completely):
 {
   "debate": {
     "strategist": { "verdict": "...", "key_points": ["..."], "opportunity_score": 0-100, "stated_evidence": ["..."], "unverified_guesses": ["..."], "target_wedge": "...", "distribution_hypothesis": "..." },

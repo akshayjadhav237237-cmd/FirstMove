@@ -125,10 +125,21 @@ test("private context (sly_data) denies by default and never passes wildcard '*'
   });
 });
 
-test("router policy keeps visitor key on caller router and never leaks to peer", async () => {
+test("router policy keeps visitor key on BYOK router and never sends it to publisher-funded or peer", async () => {
   const manifest = await readJson("public/agent-manifest.json");
+  assert.equal(manifest.llm_router.publisher_funded, true);
+  assert.notEqual(manifest.llm_router.base_url, manifest.llm_router.byok_router);
+
+  // Free default path (no visitor key) uses publisher-funded router
+  const freePath = selectTopRouter(manifest, "", "");
+  assert.equal(freePath.baseUrl, "https://firstmove-agentic.vercel.app/api/llm");
+  assert.equal(freePath.publisherFunded, true);
+  assert.equal(freePath.mock, false);
+
+  // Visitor BYOK key upgrades to byok_router and never hits publisher-funded proxy
   const caller = selectTopRouter(manifest, "", "otk_visitor_test_key_123456");
   assert.equal(caller.baseUrl, "https://api.otari.ai/api/v1");
+  assert.equal(caller.publisherFunded, false);
   assert.equal(caller.mock, false);
   const peer = selectPeerRouter(caller);
   assert.equal(peer.baseUrl, caller.baseUrl);

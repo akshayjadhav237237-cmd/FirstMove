@@ -334,7 +334,7 @@ export default function Screen3_Workspace() {
                 <strong>IN-BROWSER EXECUTION VERIFIED:</strong>{" "}
                 model={executionMeta?.model || "configured"} · router={executionMeta?.router || "browser"} ·{" "}
                 {executionMeta?.durationMs ? `${executionMeta.durationMs}ms · ` : ""}
-                {executionMeta?.agentsCalled?.length || 4} agents · {executionMeta?.toolCalls ?? 0} tool calls
+                {executionMeta?.agentsCalled?.length ?? 1} agents · {executionMeta?.toolCalls ?? 0} tool calls
                 {executionMeta?.errors ? ` · ${executionMeta.errors} errors` : ""}
               </div>
               <button

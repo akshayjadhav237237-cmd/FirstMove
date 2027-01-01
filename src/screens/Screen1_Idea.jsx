@@ -191,7 +191,7 @@ export default function Screen1_Idea({ isLoading }) {
               <span>
                 {needsKey
                   ? "No key yet? Connect Otari/OpenRouter in AI Settings — or preview the UI:"
-                  : "Executing live with your browser-local API key (never sent to FirstMove servers)."}
+                  : "Free judge/visitor router active (rate-limited, no key needed) — or switch to your own key in AI Settings."}
               </span>
               <button
                 type="button"

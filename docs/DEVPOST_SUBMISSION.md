@@ -39,9 +39,11 @@ Any standards-compliant open agentic website can discover and reuse FirstMove's 
 | **Verification** | No automated tests | Unit & contract test suite (`tests/firstmove-agentic.test.mjs`), `build_network.mjs --check`, `check_partner.mjs`, and official Stage 1 conformance check (`conformance/check_site.mjs`) |
 
 ## Judge Test Configuration
-- **Free & open access:** No login, signup, or credit card required.
-- **Recommended BYOK:** Open **AI model settings** on the landing page (or click **⚙ Agent Console** inside Screens 1–3). Choose **Connect with Otari**, **Connect with OpenRouter**, or paste any CORS-enabled OpenAI-compatible key (e.g., `alibaba/qwen3.8-flash` on `https://api.otari.ai/api/v1`, or OpenAI / Gemini / Groq).
-- **Zero-key UI preview:** Click **Try Simulated Demo (Not Live AI)** on Screen 1/2 to inspect the complete workspace synthesis clearly marked as simulated demo fixtures.
+- **Free & open access (ZERO key needed):** Both `https://firstmove-agentic.vercel.app/` and `https://pitch-copilot-peer.vercel.app/` use FirstMove's **publisher-funded, rate-limited default router** (`https://firstmove-agentic.vercel.app/api/llm`, model `gemini-3.1-flash-lite`) backed by a hidden Vercel Secret (`GEMINI_API_KEY`).
+  - No login, signup, credit card, or API key required to run live 4-agent debates and live cross-origin `PitchCopilot → Consent → Allow → FirstMove` calls.
+  - Strict abuse guardrails: exact origin allowlist (`firstmove-agentic.vercel.app` and `pitch-copilot-peer.vercel.app`), model allowlist, `max_tokens: 4096` cap, request body size cap, per-IP and daily rate limits, and zero forwarding of browser `Authorization` headers.
+- **Optional BYOK:** Open **AI model settings** to switch to your own key (Otari, OpenRouter, OpenAI, Gemini, Anthropic, Groq, etc.). Visitor keys automatically route to `byok_router` and are **never** sent to `/api/llm` or peer sites.
+- **Zero-key UI preview fallback:** If the free allowance hits a rate limit, visitors can explicitly click **Try Simulated Demo (Not Live AI)**, which stays clearly labeled `SIMULATED DEMO`.
 
 ## Architecture Diagram
 ```mermaid
@@ -88,10 +90,23 @@ flowchart LR
   - *Narration:* "Apache 2.0 open source, Stage 1 conformant, live right now. Try FirstMove and plug it into your own agentic site."
 
 ## Verified Conformance & Test Outcomes (Honest Status)
-- **Unit & contract tests (`node --test "tests/*.test.mjs"`):** 7/7 PASS
+- **Unit & contract tests (`node --test "tests/*.test.mjs"`):** 7/7 PASS (including `publisher_funded: true` default path + BYOK upgrade isolation)
 - **Network build & validation (`build_network.mjs --check`):** 0 errors, 0 warnings (`firstmove`: 4 agents + 5 `website_*` toolbox agents)
 - **Production Vite build (`npm run build`):** PASS
-- **Cross-origin partner check (`check_partner.mjs https://firstmove-agentic.vercel.app/firstmove --origin https://pitch-copilot-peer.vercel.app`):** `OK` (exit 0)
-- **Official Stage 1 conformance (`conformance/check_site.mjs https://firstmove-agentic.vercel.app/ --scripted-only`):** `Result: PASS` (Chrome/159.0.8154.113) — `S1–S2`, `M1–M5`, `L1`, `N1–N12`, `F1`, `R1`, `P1`, `P3`, `P5`, `P6` PASS; `P4` safe refusal INFO (stale `expectedVersion` blocked before running)
-- **Official Stage 1 conformance on peer (`conformance/check_site.mjs https://pitch-copilot-peer.vercel.app/ --scripted-only`):** `Result: PASS` (`P5 page.partner` PASS — consent card shown, declined, zero requests sent to peer)
-- **Not yet tested (requires your API key):** `P2 page.model` real live LLM request (run `CONFORMANCE_OTARI_API_KEY=<key> node conformance/check_site.mjs https://firstmove-agentic.vercel.app/` before final submission) and live human-narrated screen recording.
+- **Publisher-funded router smoke test (`/api/llm`):** `GET /models` `200`, `POST /chat/completions` streaming SSE `200` with zero client key & `ACAO: https://pitch-copilot-peer.vercel.app`, unauthorized origin blocked with `403`
+- **Cross-origin partner check (`check_partner.mjs`):** `OK: https://firstmove-agentic.vercel.app/firstmove can be called from https://pitch-copilot-peer.vercel.app.`
+- **FULL Official Stage 1 Conformance (`conformance/check_site.mjs https://firstmove-agentic.vercel.app/` — NO `--scripted-only`!):** **`Result: PASS`** (Chrome/159.0.8154.113)
+  - `S1–S2`, `M1–M5`, `L1`, `N1–N12`, `F1`, `R1`, `P1`, **`P2 page.model` (`200 OK` from publisher-funded router!)**, `P3`, `P5`, `P6`: **PASS**
+  - `P4`: **INFO** (safe refusal — `commit_validation_plan` rejected stale `expectedVersion`)
+- **Official Stage 1 Conformance on Peer (`conformance/check_site.mjs https://pitch-copilot-peer.vercel.app/`):** **`Result: PASS`** (`P5 page.partner` PASS — consent card shown and declined; `P2` emits a WARN only because the checker blocks cross-origin calls to `firstmove-agentic.vercel.app` during the isolated real-request visit)
+- **Real Live End-to-End Browser Verification (ZERO simulated data):**
+  - FirstMove Screen 1 → live `gemini-3.1-flash-lite` generated 3 Socratic questions via `website_save_clarifying_questions`
+  - FirstMove Screen 2 → live parallel delegation to ALL 3 specialists (`lead_strategist`, `risk_analyst`, `devils_advocate`) captured in clean redacted `TraceBus` stream
+  - FirstMove Screen 3 → **`LIVE BROWSER RUNTIME` (`8793ms · 4 agents · 3 tool calls`)**, honest scores (`35/100`, `78/100`, `78/100`), Riskiest Hypothesis, Experiment, Conflicts, Evidence vs Guesses, and confirmation dialog (`08b-confirm-dialog.png`)
+  - PitchCopilot → Consent Card (`10-pitchcopilot-consent-card.png`) → **Allow** → real cross-origin fetch of `firstmove-agentic.vercel.app/firstmove` → 4-agent execution (`lead_strategist`, `risk_analyst`, `devils_advocate` all `ok`) → synthesized 5-slide pitch checklist (`11-pitchcopilot-after-firstmove.png`, 18s total!)
+
+## Prepared Submission Media
+- **Video (visual cut ready for human voiceover, 106.96s / 1.50 MB H.264 MP4):** `docs/demo/firstmove-open-agentic-demo.mp4`
+  - Aligns 1:1 with the under-2-minute narration script above. Record your voiceover over it (or narrate live in a screen capture) before uploading to YouTube.
+- **Real Screenshots (`docs/screenshots/`):**
+  - `01-landing-hero.png`, `02-agent-console-dark.png`, `03-screen1-idea.png`, `04-screen2-questions.png`, `05-screen2-live-trace.png`, `06-screen3-workspace-live.png`, `07-screen3-synthesis.png`, `08-screen3-interop-trace.png`, `08b-confirm-dialog.png`, `09-pitchcopilot-home.png`, `10-pitchcopilot-consent-card.png`, `11-pitchcopilot-after-firstmove.png`

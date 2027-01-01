@@ -25,9 +25,9 @@ Instead of running a single server-side Gemini prompt behind `/api/analyze`, thi
 | **Cross-Origin Action Bridge** | `https://firstmove-agentic.vercel.app/bridge/action-bridge.html` |
 | **Companion Peer Site (PitchCopilot)** | `https://pitch-copilot-peer.vercel.app/` |
 
-> **Free to access & judge-friendly:** No login, account, or paywall. Configure any CORS-enabled OpenAI-compatible provider (Otari, OpenRouter, OpenAI, Gemini, Anthropic, Groq, Mistral, or local Ollama) inside **AI model settings** using your own key (BYOK), or use **Connect with Otari** / **Connect with OpenRouter**. Visitor credentials stay strictly in the browser and are never sent to FirstMove's servers or peer websites.
+> **Free to access & judge-friendly (no API key needed):** Both FirstMove and PitchCopilot ship with a **rate-limited, publisher-funded default router** (`https://firstmove-agentic.vercel.app/api/llm`, model `gemini-3.1-flash-lite`) backed by a hidden server-side Vercel secret (`GEMINI_API_KEY`). Judges and visitors can test live multi-agent execution immediately with zero login, zero credit card, and zero API key. Optional BYOK (Otari, OpenRouter, OpenAI, Gemini, Anthropic, Groq, Mistral, or local Ollama) is available in **AI model settings** — visitor keys switch to `byok_router` and are **never** sent to `/api/llm` or peer websites.
 >
-> **Honest Demo Mode:** Visitors without a key can still preview the full UI by explicitly clicking **"Try Simulated Demo (Not Live AI)"**, which displays a persistent `SIMULATED DEMO` banner and never masquerades as live browser-runtime execution.
+> **Honest Demo Mode:** If the free allowance is exhausted and a visitor has no key, they can explicitly choose **"Try Simulated Demo (Not Live AI)"**, which displays a persistent `SIMULATED DEMO` banner and never masquerades as live browser-runtime execution.
 
 ---
 
